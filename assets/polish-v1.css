@@ -1,0 +1,62 @@
+/* CONTROLE Frota — camada visual (Hark) */
+:root,.dark{--border:210 8% 21%;--card:212 10% 14.5%;--secondary:212 9% 18.5%;--radius:.9rem}
+html{-webkit-tap-highlight-color:transparent}
+body{font-family:"Inter",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 520px at 50% -180px,hsl(142 70% 35%/.16),transparent 65%),
+             radial-gradient(700px 500px at 110% 110%,hsl(199 80% 40%/.07),transparent 60%),
+             hsl(var(--background));background-attachment:fixed}
+::selection{background:hsl(142 71% 45%/.35)}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+
+/* entrada suave das telas */
+@keyframes hkUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.min-h-screen{animation:hkUp .38s cubic-bezier(.2,.8,.2,1) both}
+.min-h-screen>.space-y-3>*,.min-h-screen .grid>*{animation:hkUp .45s cubic-bezier(.2,.8,.2,1) both}
+.min-h-screen .grid>*:nth-child(2){animation-delay:.04s}
+.min-h-screen .grid>*:nth-child(3){animation-delay:.08s}
+.min-h-screen .grid>*:nth-child(4){animation-delay:.12s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* cartões com profundidade */
+.bg-card{background-image:linear-gradient(180deg,hsl(0 0% 100%/.045),hsl(0 0% 100%/0) 55%);
+  box-shadow:inset 0 1px 0 hsl(0 0% 100%/.05),0 10px 28px -16px rgb(0 0 0/.75)}
+.rounded-xl.bg-card,.rounded-2xl.bg-card{border-radius:1.15rem}
+.bg-card.border-border{border-color:hsl(0 0% 100%/.07)}
+
+/* botões: toque com resposta */
+button,a{transition:transform .12s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+button:active:not(:disabled),a:active{transform:scale(.97)}
+.bg-primary{background-image:linear-gradient(180deg,hsl(142 72% 50%),hsl(142 74% 40%));
+  box-shadow:0 10px 24px -10px hsl(142 71% 45%/.6),inset 0 1px 0 hsl(0 0% 100%/.22)}
+.bg-primary.text-primary-foreground{text-shadow:0 1px 1px rgb(0 0 0/.18);letter-spacing:.01em}
+.bg-primary\/10,.bg-primary\/15{box-shadow:inset 0 0 0 1px hsl(142 71% 45%/.12)}
+
+/* campos */
+input,select,textarea,button[role=combobox]{border-radius:.85rem!important;transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+input.bg-secondary,button[role=combobox].bg-secondary,textarea.bg-secondary{background:hsl(212 10% 17%);border-color:hsl(0 0% 100%/.07)}
+input:focus,select:focus,textarea:focus,button[role=combobox]:focus{outline:none;border-color:hsl(142 71% 45%/.8)!important;
+  box-shadow:0 0 0 3px hsl(142 71% 45%/.22)!important;background:hsl(212 10% 18.5%)}
+input::placeholder{color:hsl(210 8% 50%)}
+label{letter-spacing:.005em}
+
+/* títulos de seção do inventário (🛢 Óleo, 🔧 Filtros, 🔵 Pneus) */
+p.text-xs.font-bold.uppercase.tracking-wide.text-muted-foreground.pt-2{display:flex;align-items:center;gap:.5rem;
+  color:hsl(142 60% 62%);padding-top:.9rem;letter-spacing:.12em}
+p.text-xs.font-bold.uppercase.tracking-wide.text-muted-foreground.pt-2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,hsl(142 71% 45%/.35),transparent)}
+
+/* barra de navegação inferior em vidro */
+nav.fixed.bottom-0{background:hsl(212 11% 12%/.78)!important;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border-top:1px solid hsl(0 0% 100%/.06)!important;box-shadow:0 -12px 30px -18px rgb(0 0 0/.8)}
+nav.fixed.bottom-0 a.text-primary{background:hsl(142 71% 45%/.13);border-radius:.9rem;position:relative}
+nav.fixed.bottom-0 a.text-primary::before{content:"";position:absolute;top:-7px;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:3px;
+  background:hsl(142 71% 50%);box-shadow:0 0 10px hsl(142 71% 50%/.8)}
+
+/* cabeçalhos das telas */
+h1.text-lg.font-bold,h1.text-2xl{letter-spacing:-.015em}
+
+/* selos de status mais legíveis */
+.rounded-full.text-\[9px\],.rounded-full.text-\[10px\]{letter-spacing:.02em}
+
+/* janelas (modais) */
+[role=dialog],[role=alertdialog]{border-radius:1.25rem!important;box-shadow:0 30px 60px -20px rgb(0 0 0/.85)!important}
+.bg-black\/70,.bg-black\/80{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
