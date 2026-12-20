@@ -4,7 +4,7 @@
  * Arquivos estáticos: cache primeiro (os arquivos têm hash e não mudam).
  */
 
-const CACHE = 'frota-shell-v4';
+const CACHE = 'frota-shell-v5';
 // Caminho base (funciona na raiz do domínio ou numa subpasta, ex.: GitHub Pages)
 const BASE = new URL(self.registration ? self.registration.scope : self.location.href).pathname;
 const SHELL = [BASE, BASE + 'index.html', BASE + 'manifest.json', BASE + 'icon-512.png'];
